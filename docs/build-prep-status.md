@@ -8,7 +8,7 @@ LineageOS 23.2（Android 16）の初回ビルドを実行中。ビルド拠点�
 - 依存 sync 完了（hardware/xiaomi、kernel/oneplus/sm4350、2026-12-01 00:16）
 - blobs 生成物を実機ダンプから生成し配置（vendor/xiaomi/iris、2,188ファイル、約1.2GB。収録は 2,181 / 2,184 件、除外3件は理由確定済み）
 - breakfast 成功（TARGET_PRODUCT=lineage_iris / userdebug / arm64、2026-12-01 00:45）
-- soong 解析エラーを生成ファイル側の修正のみで解消（Adreno 重複定義のリネーム、HIDL の partition 衝突、未定義モジュールの追加、名前空間 import 等）
+- soong 解析エラーを生成ファイル側の修正のみで解消（Adreno 重複定義のリネーム、HIDL の partition 衝突、未定義モジュールの追加、名前空間 import 等）。修正は再現可能な形で [docs/vendor-fixes.md](vendor-fixes.md) と tools/apply-vendor-fixes.py に記録済み
 - glob・soong 解析・kati を完走し、ninja コンパイルに突入（2026-12-01 午前）
 
 ## 実行中
