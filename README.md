@@ -1,8 +1,10 @@
 # xig02-iris-a14
 
-Lightweight LineageOS 21 (Android 14) for Redmi Note 10 JE (XIG02 / iris)
+Lightweight LineageOS 23.2 (Android 16) for Redmi Note 10 JE (XIG02 / iris)
 
-Redmi Note 10 JE（型番 XIG02、au版、コードネーム iris）専用の、軽量で端末に最適化した Android 14 カスタムROMプロジェクト。
+Redmi Note 10 JE（型番 XIG02、au版、コードネーム iris）専用の、軽量で端末に最適化した Android 16 カスタムROMプロジェクト。
+
+> リポジトリ名は当初計画（Android 14）の名残。方針は 2026-11-29 に LineageOS 23.2（Android 16）へ変更した（iris 用デバイスツリーが lineage-23.2 ブランチ専用のため）。
 
 ## 最優先の3本柱
 
@@ -27,7 +29,8 @@ Redmi Note 10 JE（型番 XIG02、au版、コードネーム iris）専用の、
 
 ## 方針（仕様 v1）
 
-- ベース: LineageOS 21（Android 14）、iris 専用最適化
+- ベース: LineageOS 23.2（Android 16）、iris 専用最適化
+- デバイスツリー: turbo-boo/android_device_xiaomi_iris（lineage-23.2 ブランチ）
 - Googleアプリは最小限: Play開発者サービス + Playストア + Googleサービスフレームワークの3点のみ
   （Gmail / Maps / YouTube / Chrome は入れない。必要なら後からPlayで入れる）
 - 軽量化は段階的に行う
@@ -38,8 +41,11 @@ Redmi Note 10 JE（型番 XIG02、au版、コードネーム iris）専用の、
 ## 現在のステータス
 
 - 2026-11-18: Mi Unlock status への紐付け成功（「正常に追加されました」）
-- ブートローダーアンロック解禁目安: 2026-11-25 11:09頃（168時間待ちの場合。正確な残り時間は Mi Unlock Tool の表示で確認）
-- アンロック待ちの間に、device tree の精査と不足分のリスト化を進める
+- 2026-11-25: **ブートローダーアンロック成功**。全パーティションのフルダンプ取得済み（復旧の本線。XIG02 に公式 Fastboot ROM は存在しない）
+- 2026-11-29: 方針を LineageOS 23.2（Android 16）に変更
+- 2026-11-30〜12-01: ビルド環境をリビングPCの WSL2（Ubuntu 22.04、D: ドライブ）に構築。repo sync 完了（約171GB）、blobs は実機ダンプ由来で 2,181 / 2,184 件を収録、breakfast 成功
+- 2026-12-01: **初回ビルド実行中**（13:52 時点でコンパイル 41%、216,781 ステップ中 90,128）。詳細は [docs/build-prep-status.md](docs/build-prep-status.md)
+- ビルド完了後の zip は自宅 NAS へ保管予定。**実機への書き込みは、別途指示があるまで行わない**
 
 進め方は [docs/roadmap.md](docs/roadmap.md)、アンロック手順は [docs/unlock.md](docs/unlock.md)、安全ルールは [docs/safety.md](docs/safety.md)、軽量・省電力の調整は [docs/tuning.md](docs/tuning.md) を参照。
 
