@@ -68,3 +68,9 @@ soong_namespace の imports に `hardware/qcom-caf/wlan/qcwcn` を追加した�
 ### 12. 全 prebuilt モジュールへの check_elf_files: false（2026-12-02）
 
 `libalhLDC` が `AHardwareBuffer_*@LIBNATIVEWINDOW`（バージョン付きシンボル）で弾かれるなど、.23 blob と Android 16 のソースビルド版ライブラリの不一致が同型で続出したため、生成 Android.bp の全 prebuilt モジュール（899件）に `check_elf_files: false` を付けた。このチェックはビルド時の整合性検証のみで、インストールされるファイルは変わらない。スクリプトでは手順11として再現する。
+
+### 13. lib/hw・lib64/hw の実装ライブラリ61件の欠落（2026-12-02、未対応）
+
+初回起動の切り分けで判明した問題。ツリーの `proprietary-files.txt` にエントリが無く、HAL の実装ライブラリ（`*-impl*.so`、`*.default.so`）合計61件が生成 vendor に入っていなかった。サービス本体・rc・VINTF は存在するため、サービスは起動するが実装を dlopen できず未登録のままになり、gatekeeper 不在で system_server が落ちて起動が完了しなかった。一覧は tools/missing-impl-libs.txt、経過は docs/boot-debugging.md。
+
+恒久対策は proprietary-files.txt への61件追加と blob 再生成（ツリー変更のため本人の指示待ち）。当面は純正ダンプから vendor イメージへ直接注入して切り分けを進めている。なお、この修正は生成ファイル側ではなくツリー側（proprietary-files.txt）の問題であるため、tools/apply-vendor-fixes.py の対象には含めていない。

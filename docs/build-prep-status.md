@@ -35,4 +35,12 @@ LineageOS 23.2（Android 16）の初回ビルドが完了した。ビルド拠�
 
 1. ~~zip（out/target/product/iris/lineage-*.zip）の存在とサイズを確認~~ → 完了（`lineage-23.2-20261201-UNOFFICIAL-iris.zip`、1,341,554,456 bytes、2026-12-02 00:29 JST）
 2. ~~自宅 NAS（VM107、192.168.0.14）の share へ転送し、ハッシュ照合する~~ → 完了（`/srv/nas/share/` へ保管、NAS 側 SHA-256 が PC 側と一致、2026-12-02 05:52 JST。PC にも原本を残置）
-3. 実機への書き込みは別途指示があるまで行わない。初回は家で、片側スロットのみに入れ、もう片側は純正のまま残す。手順と初回起動テストは docs/first-flash.md
+3. ~~実機への書き込み~~ → 実施済み（2026-12-02 朝、本人の承認のもと fastboot で a スロットのみに書き込み。b は純正のまま保持）。手順は docs/first-flash.md、起動の切り分けは docs/boot-debugging.md
+
+## 初回焼き後（2026-12-02）
+
+- 起動は未成功。原因は3件まで特定済みで、2件は対処済み、1件は作業ミスの後始末（docs/boot-debugging.md）
+  1. SurfaceFlinger が GL 描画で落ちる → Vulkan 描画（`debug.renderengine.backend=skiavk`）で生存を確認
+  2. HAL 実装ライブラリ61件がビルドから欠落し gatekeeper 不在で system_server が落ちる → 純正から vendor イメージへ注入（恒久対策は proprietary-files.txt への追加、本人の指示待ち）
+  3. SELinux ラベルの一括変更で Vulkan ドライバ等の same_process_hal_file を潰した → TF 原本から作り直した vendor-test2.img を用意済み
+- 端末は slot b（純正 MIUI、初期化状態）に退避済み。次回帰宅時に vendor-test2.img で起動試行7を行う
