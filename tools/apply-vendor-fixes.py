@@ -311,6 +311,17 @@ DROP_LINE_PATTERNS = [
 ]
 
 ADDED_MARKER = 'name: "com.quicinc.cne.constants@2.0"'
+
+WIFI_BLOCK = """// Added by muze (2026-12-01): host_init_verifier rejects the wifilearner
+// service rc because no hidl_interface target defines IWifiStats.
+// Mirror the prebuilt_hidl_interfaces declarations used in
+// hardware/qcom-caf/common/Android.bp for alarm/dpm.
+prebuilt_hidl_interfaces {
+    name: "hidl_vendor_qti_hardware_wifi_wifilearner_interface",
+    interfaces: [
+        "vendor.qti.hardware.wifi.wifilearner@1.0::IWifiStats",
+    ],
+}"""
 SUFFIX = {n: "_vendor" for n in RENAMES}
 SUFFIX.update({n: "_egl" for n in EGL_RENAMES})
 
@@ -410,6 +421,13 @@ def fix_bp(text):
         if not text.endswith("\n"):
             text += "\n"
         changes.append("appended added-modules.bp.txt")
+
+    # 8. Declare the wifilearner HIDL interface so host_init_verifier
+    # accepts its service rc (no hidl_interface target defines IWifiStats;
+    # alarm/dpm are declared the same way in hardware/qcom-caf/common).
+    if "hidl_vendor_qti_hardware_wifi_wifilearner_interface" not in text:
+        text = text.rstrip("\n") + "\n\n" + WIFI_BLOCK + "\n"
+        changes.append("appended wifilearner prebuilt_hidl_interfaces")
 
     return text, changes
 

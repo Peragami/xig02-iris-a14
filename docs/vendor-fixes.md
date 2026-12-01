@@ -52,3 +52,7 @@ soong_namespace の imports に `hardware/qcom-caf/wlan/qcwcn` を追加した�
 ### 8. perf の system_ext blob の除去
 
 `vendor.qti.hardware.perf@2.0 / @2.1` の system_ext 側 blob はソース側を採用するため、`iris-vendor.mk` の PRODUCT_COPY_FILES から除去した。
+
+### 9. wifilearner の HIDL インターフェース宣言の追加（2026-12-01）
+
+`vendor.qti.hardware.wifi.wifilearner@1.0-service.rc` が宣言する `vendor.qti.hardware.wifi.wifilearner@1.0::IWifiStats` は、ツリー内のどの hidl_interface ターゲットでも定義されておらず、ninja の host_init_verifier で弾かれてビルドが止まった（残り工程の50%地点）。alarm / dpm は hardware/qcom-caf/common の `prebuilt_hidl_interfaces` で宣言されているのに倣い、生成 Android.bp の末尾に同形式の宣言（`hidl_vendor_qti_hardware_wifi_wifilearner_interface`）を追加した。スクリプトでは手順8として再現する。
