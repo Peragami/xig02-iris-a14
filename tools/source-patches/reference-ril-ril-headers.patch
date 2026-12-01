@@ -1,0 +1,10 @@
+--- a/hardware/ril/reference-ril/Android.bp
++++ b/hardware/ril/reference-ril/Android.bp
+@@ -46,6 +46,7 @@
+         "librilutils",
+     ],
+     static_libs: ["libbase"],
++    header_libs: ["ril_headers"],
+     cflags: [
+         "-D_GNU_SOURCE", // for asprinf
+         "-Wall",
