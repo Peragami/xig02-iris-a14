@@ -1,6 +1,6 @@
-# ビルドの状態（2026-12-01、リビングPC WSL）
+# ビルドの状態（2026-12-02、リビングPC WSL）
 
-LineageOS 23.2（Android 16）の初回ビルドを実行中。ビルド拠点は当初の GCP 案から変更し、リビングPCの WSL2（Ubuntu 22.04、D:\WSL、ユーザー takumi）に構築した。
+LineageOS 23.2（Android 16）の初回ビルドが完了した。ビルド拠点は当初の GCP 案から変更し、リビングPCの WSL2（Ubuntu 22.04、D:\WSL、ユーザー takumi）に構築した。
 
 ## 済み
 
@@ -10,12 +10,20 @@ LineageOS 23.2（Android 16）の初回ビルドを実行中。ビルド拠点�
 - breakfast 成功（TARGET_PRODUCT=lineage_iris / userdebug / arm64、2026-12-01 00:45）
 - soong 解析エラーを生成ファイル側の修正のみで解消（Adreno 重複定義のリネーム、HIDL の partition 衝突、未定義モジュールの追加、名前空間 import 等）。修正は再現可能な形で [docs/vendor-fixes.md](vendor-fixes.md) と tools/apply-vendor-fixes.py に記録済み
 - glob・soong 解析・kati を完走し、ninja コンパイルに突入（2026-12-01 午前）
+- 初回ビルド完了（`mka bacon`、216,781 ステップ、`#### build completed successfully (22:36 (mm:ss)) ####`、BUILD_EXIT=0 2026-12-02 00:29:23 JST）
+
+## ビルド完了（2026-12-02）
+
+- 成果物: `lineage-23.2-20261201-UNOFFICIAL-iris.zip`（1,341,554,456 bytes）
+- SHA-256: `a89d52950efb261f2493e23d486f17e7a8e09c1621440e24848afeb5f81175b7`
+- NAS 保管済み: `/srv/nas/share/lineage-23.2-20261201-UNOFFICIAL-iris.zip`（NAS 側で SHA-256 を再計算し PC 側と一致を確認、2026-12-02 05:52 JST）
+- PC にも原本を残置: `/home/takumi/android/lineage/out/target/product/iris/lineage-23.2-20261201-UNOFFICIAL-iris.zip`（コピーのみで削除していない）
+- 転送経路: チャンク転送（100MB×13、SHA-256 検証付き）で WSL → むぜVM へ集約・再結合し、Proxmox ホスト（/tmp）経由で NAS へ。Hop 3 は NAS の share が takumi 所有のため admin 直書き不可で、admin ホームへ置いて `sudo mv`＋`chown takumi:takumi` で配置した
+- 実行構成: タスクスケジューラ MuzeBuildSwap 経由。.wslconfig は memory=28GB / processors=8 / swap=0 とし、スワップは WSL 内の /swapfile（16GB、実体は D:）で賄った
 
 ## 実行中
 
-- 初回ビルド（`mka bacon`、216,781 ステップ）。2026-12-01 13:52 時点で 41%（90,128 / 216,781）、FAILED 0件
-- 実行構成: タスクスケジューラ MuzeBuildSwap 経由。.wslconfig は memory=28GB / processors=8 / swap=0 とし、スワップは WSL 内の /swapfile（16GB、実体は D:）で賄う
-- ビルド中は takumi からログアウト・再起動しないこと（WSL が止まる）
+- なし
 
 ## ハマった点と対策（要点）
 
@@ -25,6 +33,6 @@ LineageOS 23.2（Android 16）の初回ビルドを実行中。ビルド拠点�
 
 ## ビルド完了後
 
-1. zip（out/target/product/iris/lineage-*.zip）の存在とサイズを確認
-2. 自宅 NAS（VM107、192.168.0.14）の share へ転送し、ハッシュ照合する（実施は指示があるまで行わない）
+1. ~~zip（out/target/product/iris/lineage-*.zip）の存在とサイズを確認~~ → 完了（`lineage-23.2-20261201-UNOFFICIAL-iris.zip`、1,341,554,456 bytes、2026-12-02 00:29 JST）
+2. ~~自宅 NAS（VM107、192.168.0.14）の share へ転送し、ハッシュ照合する~~ → 完了（`/srv/nas/share/` へ保管、NAS 側 SHA-256 が PC 側と一致、2026-12-02 05:52 JST。PC にも原本を残置）
 3. 実機への書き込みは別途指示があるまで行わない。初回は家で、片側スロットのみに入れ、もう片側は純正のまま残す。手順と初回起動テストは docs/first-flash.md
