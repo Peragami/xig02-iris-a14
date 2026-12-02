@@ -1,10 +1,10 @@
-# xig02-iris-a14
+# xig02-iris-a16
 
 Lightweight LineageOS 23.2 (Android 16) for Redmi Note 10 JE (XIG02 / iris)
 
 Redmi Note 10 JE（型番 XIG02、au版、コードネーム iris）専用の、軽量で端末に最適化した Android 16 カスタムROMプロジェクト。
 
-> リポジトリ名は当初計画（Android 14）の名残。方針は 2026-11-29 に LineageOS 23.2（Android 16）へ変更した（iris 用デバイスツリーが lineage-23.2 ブランチ専用のため）。
+> リポジトリ名は当初計画（Android 14）から付けたが、2026-12-02 に xig02-iris-a16 へ改名した。方針は 2026-11-29 に LineageOS 23.2（Android 16）へ変更済み（iris 用デバイスツリーが lineage-23.2 ブランチ専用のため）。
 
 ## 最優先の3本柱
 

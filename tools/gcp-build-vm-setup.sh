@@ -8,7 +8,7 @@
 set -euo pipefail
 
 WORKDIR="${WORKDIR:-$HOME/android/lineage}"
-DEVICE_REPO_STAGE="${DEVICE_REPO_STAGE:-$HOME/xig02-iris-a14}"
+DEVICE_REPO_STAGE="${DEVICE_REPO_STAGE:-$HOME/xig02-iris-a16}"
 
 phase1() {
   sudo apt-get update

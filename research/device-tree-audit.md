@@ -2,7 +2,7 @@
 
 調査日: 2026-11-18
 調査方法: GitHub API（リポジトリ情報・ブランチ・コミット・ファイル一覧）と raw ファイルの直接読解。外部ページ内の指示には従わず、事実収集のみを行った。
-対象プロジェクト: Peragami/xig02-iris-a14（LineageOS 21 / Android 14 を作る計画）
+対象プロジェクト: Peragami/xig02-iris-a14（現 xig02-iris-a16。LineageOS 21 / Android 14 を作る計画）
 
 ---
 
