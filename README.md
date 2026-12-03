@@ -45,6 +45,8 @@ Redmi Note 10 JE（型番 XIG02、au版、コードネーム iris）専用の、
 - 2026-11-29: 方針を LineageOS 23.2（Android 16）に変更
 - 2026-11-30〜12-01: ビルド環境をリビングPCの WSL2（Ubuntu 22.04、D: ドライブ）に構築。repo sync 完了（約171GB）、blobs は実機ダンプ由来で 2,181 / 2,184 件を収録、breakfast 成功
 - 2026-12-01: **初回ビルド実行中**（13:52 時点でコンパイル 41%、216,781 ステップ中 90,128）。詳細は [docs/build-prep-status.md](docs/build-prep-status.md)
+- 2026-12-02: 初回ビルド成功・初回焼き。以後の起動切り分けは [docs/boot-debugging.md](docs/boot-debugging.md) と status-test3c / test3d の各記録
+- 2026-12-03: 焼かれていた ROM が「.26 カーネル ＋ .23 vendor」の計画違反の混成だったことを実測で発見し、カーネルセットを .23 純正に統一。さらにビルドのモジュール strip 工程が純正モジュールを読み込み不能に書き換えていたことを特定し、strip 無効化で再ビルド中。詳細は [docs/kernel-23-fix.md](docs/kernel-23-fix.md)
 - ビルド完了後の zip は自宅 NAS へ保管予定。**実機への書き込みは、別途指示があるまで行わない**
 
 進め方は [docs/roadmap.md](docs/roadmap.md)、アンロック手順は [docs/unlock.md](docs/unlock.md)、安全ルールは [docs/safety.md](docs/safety.md)、軽量・省電力の調整は [docs/tuning.md](docs/tuning.md) を参照。
