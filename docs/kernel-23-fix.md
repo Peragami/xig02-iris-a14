@@ -71,3 +71,30 @@ BOARD_DO_NOT_STRIP_VENDOR_MODULES := true
 2. vendor_boot と vendor の新イメージをノートPCへ転送
 3. vendor_boot_a を焼き、boot_a の TWRP が自作 vendor_boot で開くか先行確認（first-stage 通過テスト）
 4. boot_a に boot_k23 を戻して焼き、システム起動テスト（合格ライン：起動・Wi-Fi・カメラ・指紋・通信の5点）
+
+## 発見3：真犯人はモジュールの CRC 不一致だった（2026-12-03 夜〜12-04 確定）
+
+strip 無効化（対応2）後も first-stage の insmod 失敗は続いた（fix2 世代で再現し、pstore で確定）。切り分けの結論：
+
+- **strip は無実ではないが主犯でもなかった**。バイト列の変化は実在したが、失敗の本質は別。
+- 純正 first-stage init でも qmi_helpers.ko は Exec format error で失敗する（logs19 で実測）。純正 init は失敗を許容して続行するが、Lineage の first-stage init は `LoadKernelModules` の失敗を致命扱いして `InitFatalReboot` する。この仕様差が「純正 vendor_boot では TWRP が開き、自作では開かない」の正体。
+- **なぜ純正モジュールが正規カーネルで弾かれるのか**：モジュールの `__versions` CRC がカーネル（boot_b 由来 5.4.233）の CRC と一致しない。数値で確定（2026-12-04 の全数監査）：
+  - ramdisk 42本＋vendor_dlkm 202本＝**全244本で `module_layout` の CRC がカーネル内に存在しない**
+  - カーネルは `CONFIG_MODVERSIONS=y`／`CONFIG_MODULE_SIG` 無効。弾いているのは CRC 照合で確定
+  - カーネルとモジュールは出自の違うビルド同士（カーネルバナーに "-perf" と vendor ビルド基盤名、モジュールの vermagic には "-perf" なし）。純正の読み込み側は照合を飛ばす前提の設計
+- 教訓：**移植時はビルド前にカーネル⇔モジュールの CRC 照合（module_layout がアンカー）を必ず確認する**。ファイルの存在・版数だけでは不十分。
+
+## 対応3：読み込み側で照合をスキップする（fix3）
+
+Lineage 側のモジュール読み込みに、カーネルの `MODULE_INIT_IGNORE_VERMAGIC | MODULE_INIT_IGNORE_MODVERSIONS` 相当のフラグを付ける：
+
+- `system/core/libmodprobe/utils.cpp`：`finit_module` のフラグ 0 → 6
+- `system/core/init/builtins.cpp`：`do_insmod` の既定フラグに同フラグを追加
+
+fix3 ビルド完了（2026-12-04 00:08、BUILD_EXIT=0）。検品：カーネル sha256 `4fceff05…`（offset 4096 切り出し＋ARMd マジック）、ramdisk モジュール42本、modules.load は純正と並びまで一致。イメージはリビングPC `D:\flash\k23fix3\` とノートPC `C:\Users\user\flash\k23\` に配置済み（ハッシュ一致）。
+
+## 現在の端末状態（2026-12-04 時点）
+
+- スロットa：boot_a = TWRP、vendor_boot_a = 純正 .23、vendor_a = fix2 世代、system_a = 2026-12-02 ビルド
+- スロットb：純正 MIUI のまま（ブートチェーン4点はダンプと完全一致を実測済み。MIUI 自体の起動失敗は未解明のまま別件）
+- 次の手順：fix3 の boot＋vendor_boot を焼く → Lineage リカバリが開くか確認 → 開けば fastbootd で vendor を焼き、システム起動テスト（合格ライン：起動・Wi-Fi・カメラ・指紋・通信の5点）
